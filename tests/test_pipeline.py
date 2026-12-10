@@ -101,6 +101,7 @@ def test_bootstrap_ci_brackets_mean():
 
 def test_end_to_end_gate(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     common = ["--runs-dir", "runs", "--cache-dir", ".c", "--report-dir", "rep"]
     assert main(["gate", str(SUITE), "--model", "mock:v1", *common]) == 0
     run = next(Path("runs/freight_basic").glob("*.json"))
