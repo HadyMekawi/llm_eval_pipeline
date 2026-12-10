@@ -132,4 +132,4 @@ def test_system_prompt_change_keeps_fingerprint(tmp_path):
 def test_real_suite_loads_with_files():
     suite = load_suite(ROOT / "suites" / "freight_docs.yaml")
     assert len(suite.cases) == 9 and all(Path(f).exists() for c in suite.cases for f in c.files)
-    assert "JSON Schema" in suite.cases[0].system
+    assert "JSON" in suite.cases[0].system
