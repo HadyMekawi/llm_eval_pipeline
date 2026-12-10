@@ -1,0 +1,54 @@
+name: LLM regression gate
+
+on:
+  pull_request:
+    paths: ["suites/**", "evalpipe/**", "fixtures/**", "baselines/**", "tools/**"]
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model spec to gate"
+        default: "gemini:auto"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  gate:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_STRICT: "1"
+      FREIGHT_PROMPT: ${{ secrets.FREIGHT_PROMPT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - name: Gate
+        run: |
+          MODEL="${{ github.event.inputs.model || 'gemini:gemini-flash-lite-latest' }}"
+          if [ -z "$GEMINI_API_KEY" ] && [[ "$MODEL" == gemini:* ]]; then
+            echo "GEMINI_API_KEY secret is not set, skipping the live gate" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -z "$FREIGHT_PROMPT" ]; then
+            echo "FREIGHT_PROMPT secret is not set, skipping the live gate" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          printf '%s' "$FREIGHT_PROMPT" > suites/freight_prompt.txt
+          evalpipe gate suites/freight_docs.yaml --model "$MODEL" --concurrency 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: |
+            reports/
+            runs/

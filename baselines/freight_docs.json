@@ -1,0 +1,337 @@
+{
+  "suite": "freight_docs",
+  "model": "gemini:gemini-flash-lite-latest",
+  "started_at": "2026-12-10T15:56:13+00:00",
+  "duration_s": 0.49,
+  "git_sha": "unknown",
+  "params": {
+    "temperature": 0,
+    "max_tokens": 512,
+    "json_output": true,
+    "system_as_user": true
+  },
+  "summary": {
+    "cases": 9,
+    "pass_rate": 1.0,
+    "mean_score": 1.0,
+    "errors": 0,
+    "p50_latency_ms": 7165.3,
+    "p95_latency_ms": 13310.5,
+    "tokens": 100347,
+    "models_served": [
+      "gemini-flash-lite-latest"
+    ]
+  },
+  "results": [
+    {
+      "id": "carrier_overbill",
+      "fingerprint": "01f7a91cf24c",
+      "tags": [
+        "exceptions",
+        "math"
+      ],
+      "output": "{\n  \"load_number\": \"55102\",\n  \"carrier\": \"Red Mesa Trucking LLC\",\n  \"shipper\": \"Ozark Home Goods\",\n  \"lane\": {\n    \"origin\": \"Dallas, TX\",\n    \"destination\": \"Memphis, TN\"\n  },\n  \"documents\": [\n    {\n      \"file\": \"rc_55102.pdf\",\n      \"type\": \"Rate con\",\n      \"fields\": [\n        {\n          \"label\": \"load #\",\n          \"value\": \"55102\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier\",\n          \"value\": \"Red Mesa Trucking LLC (MC 884213)\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup\",\n          \"value\": \"Ozark Home Goods DC, Dallas, TX 06/03 08:00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery\",\n          \"value\": \"Mid-South Grocers, Memphis, TN 06/04 14:00 appointment\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"equipment\",\n          \"value\": \"53 ft dry van\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"commodity\",\n          \"value\": \"Canned goods, 1,240 cases on 24 pallets, 38,400 lb\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier rate\",\n          \"value\": \"Line haul $1,650.00, Fuel surcharge $150.00, Total $1,800.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"detention terms\",\n          \"value\": \"2 hours free at each stop, then $50.00 per hour\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"pod_55102_clean.pdf\",\n      \"type\": \"POD/BOL\",\n      \"fields\": [\n        {\n          \"label\": \"load/PRO #\",\n          \"value\": \"55102 / PRO 7712045\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivered date/time\",\n          \"value\": \"06/04 13:40\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets shipped\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets received\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"received-by name\",\n          \"value\": \"J. Ortiz\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"whether it is signed\",\n          \"value\": \"signed\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"exceptions or notations\",\n          \"value\": \"None\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"seal\",\n          \"value\": \"448812, intact on arrival\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"invoice_55102_over.pdf\",\n      \"type\": \"Carrier invoice\",\n      \"fields\": [\n        {\n          \"label\": \"invoice #\",\n          \"value\": \"RM4471\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"line items\",\n          \"value\": \"Line haul $1,650.00, Fuel surcharge $150.00, Additional handling $385.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"total\",\n          \"value\": \"$2,185.00\",\n          \"confidence\": 100\n        }\n      ]\n    }\n  ],\n  \"checks\": [\n    {\n      \"level\": \"ok\",\n      \"title\": \"Load Numbers Match\",\n      \"detail\": \"Load numbers match across the rate confirmation, proof of delivery, and carrier invoice.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Freight Quantities Match\",\n      \"detail\": \"Delivered counts match shipped counts with no exceptions noted on the POD.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"POD Signed\",\n      \"detail\": \"POD is properly signed by receiver J. Ortiz.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"On-Time Delivery\",\n      \"detail\": \"Delivered on 06/04 at 13:40, meeting the 14:00 appointment time.\"\n    },\n    {\n      \"level\": \"warn\",\n      \"title\": \"Carrier Invoice Over Rate Con\",\n      \"detail\": \"Carrier billed $2,185.00, exceeding the $1,800.00 rate confirmation due to an unapproved $385.00 additional handling charge.\"\n    }\n  ],\n  \"carrier_pay\": {\n    \"amount\": 1800.0,\n    \"status\": \"Check invoice\"\n  },\n  \"invoice\": {\n    \"bill_to\": \"Ozark Home Goods\",\n    \"hold\": false,\n    \"note\": null,\n    \"prorate\": null,\n    \"lines\": [\n      {\n        \"description\": \"Line haul - Dallas, TX to Memphis, TN\",\n        \"amount\": 2400.0\n      }\n    ]\n  }\n}",
+      "score": 1.0,
+      "passed": true,
+      "scores": [
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "latency_ms": 9719.2,
+      "input_tokens": 8349,
+      "output_tokens": 4619,
+      "model_used": "gemini-flash-lite-latest",
+      "error": "",
+      "samples": 3
+    },
+    {
+      "id": "clean_delivery",
+      "fingerprint": "0d4ec118d8be",
+      "tags": [
+        "baseline",
+        "invoice"
+      ],
+      "output": "{\n  \"load_number\": \"55102\",\n  \"carrier\": \"Red Mesa Trucking LLC\",\n  \"shipper\": \"Ozark Home Goods\",\n  \"lane\": {\n    \"origin\": \"Dallas, TX\",\n    \"destination\": \"Memphis, TN\"\n  },\n  \"documents\": [\n    {\n      \"file\": \"rc_55102.pdf\",\n      \"type\": \"Rate con\",\n      \"fields\": [\n        {\n          \"label\": \"Load #\",\n          \"value\": \"55102\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Carrier\",\n          \"value\": \"Red Mesa Trucking LLC (MC 884213)\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Pickup\",\n          \"value\": \"Ozark Home Goods DC, Dallas, TX 06/03 08:00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Delivery\",\n          \"value\": \"Mid-South Grocers, Memphis, TN 06/04 14:00 appointment\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Equipment\",\n          \"value\": \"53 ft dry van\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Commodity\",\n          \"value\": \"Canned goods, 1,240 cases on 24 pallets, 38,400 lb\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Line haul\",\n          \"value\": \"$1,650.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Fuel surcharge\",\n          \"value\": \"$150.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Total carrier pay\",\n          \"value\": \"$1,800.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Detention terms\",\n          \"value\": \"2 hours free at each stop, then $50.00 per hour\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"pod_55102_clean.pdf\",\n      \"type\": \"POD/BOL\",\n      \"fields\": [\n        {\n          \"label\": \"Load/PRO #\",\n          \"value\": \"55102 / PRO 7712045\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Delivered date/time\",\n          \"value\": \"06/04 13:40\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Shipped count\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Received count\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Received-by name\",\n          \"value\": \"J. Ortiz\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Signed\",\n          \"value\": \"Yes\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Exceptions/notations\",\n          \"value\": \"None\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Seal\",\n          \"value\": \"448812, intact on arrival\",\n          \"confidence\": 100\n        }\n      ]\n    }\n  ],\n  \"checks\": [\n    {\n      \"level\": \"ok\",\n      \"title\": \"Load Number Match\",\n      \"detail\": \"Load number 55102 matches across the rate confirmation and POD/BOL documents.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Freight Count Match\",\n      \"detail\": \"The POD received count of 1,240 cases on 24 pallets matches the rate confirmation perfectly with no exceptions.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"POD Signature and Delivery Time\",\n      \"detail\": \"The POD is signed by J. Ortiz and delivery occurred on 06/04 at 13:40, meeting the 14:00 appointment.\"\n    }\n  ],\n  \"carrier_pay\": {\n    \"amount\": 1800.0,\n    \"status\": \"Ready to pay\"\n  },\n  \"invoice\": {\n    \"bill_to\": \"Ozark Home Goods\",\n    \"hold\": false,\n    \"note\": null,\n    \"prorate\": null,\n    \"lines\": [\n      {\n        \"description\": \"Line Haul - Dallas, TX to Memphis, TN\",\n        \"amount\": 2400.0\n      }\n    ]\n  }\n}",
+      "score": 1.0,
+      "passed": true,
+      "scores": [
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "latency_ms": 7165.3,
+      "input_tokens": 6750,
+      "output_tokens": 4068,
+      "model_used": "gemini-flash-lite-latest",
+      "error": "",
+      "samples": 3
+    },
+    {
+      "id": "detention_math",
+      "fingerprint": "48d2ddffe556",
+      "tags": [
+        "math"
+      ],
+      "output": "{\n  \"load_number\": \"55102\",\n  \"carrier\": \"Red Mesa Trucking LLC\",\n  \"shipper\": \"Ozark Home Goods\",\n  \"lane\": {\n    \"origin\": \"Dallas, TX\",\n    \"destination\": \"Memphis, TN\"\n  },\n  \"documents\": [\n    {\n      \"file\": \"rc_55102.pdf\",\n      \"type\": \"Rate con\",\n      \"fields\": [\n        {\n          \"label\": \"load #\",\n          \"value\": \"55102\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier\",\n          \"value\": \"Red Mesa Trucking LLC\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"MC\",\n          \"value\": \"884213\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup place\",\n          \"value\": \"Ozark Home Goods DC, Dallas, TX\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup date/time\",\n          \"value\": \"06/03 08:00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery place\",\n          \"value\": \"Mid-South Grocers, Memphis, TN\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery date/time\",\n          \"value\": \"06/04 14:00 appointment\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"equipment\",\n          \"value\": \"53 ft dry van\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"commodity\",\n          \"value\": \"Canned goods\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pallet/piece count\",\n          \"value\": \"1,240 cases on 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"weight\",\n          \"value\": \"38,400 lb\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier rate\",\n          \"value\": \"Line haul $1,650.00, Fuel surcharge $150.00, Total carrier pay $1,800.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"detention terms\",\n          \"value\": \"2 hours free at each stop, then $50.00 per hour\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"pod_55102_clean.pdf\",\n      \"type\": \"POD/BOL\",\n      \"fields\": [\n        {\n          \"label\": \"load/PRO #\",\n          \"value\": \"Load # 55102 | PRO 7712045\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivered date/time\",\n          \"value\": \"06/04 13:40\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets shipped\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets received\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"received-by name\",\n          \"value\": \"J. Ortiz\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"whether it is signed\",\n          \"value\": \"signed\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"exceptions or notations\",\n          \"value\": \"None\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"seal\",\n          \"value\": \"448812, intact on arrival\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"detention_55102.pdf\",\n      \"type\": \"Detention request\",\n      \"fields\": [\n        {\n          \"label\": \"arrival/departure times\",\n          \"value\": \"Arrived 06/04 08:00, Released 06/04 13:30\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"time on site\",\n          \"value\": \"5.5 hours\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"amount requested\",\n          \"value\": \"$275.00\",\n          \"confidence\": 100\n        }\n      ]\n    }\n  ],\n  \"checks\": [\n    {\n      \"level\": \"ok\",\n      \"title\": \"Load Numbers Match\",\n      \"detail\": \"Load number 55102 matches across the rate confirmation, bill of lading, and detention request.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Freight Count Matches\",\n      \"detail\": \"Delivered piece and pallet counts match the rate confirmation with no exceptions or damage noted.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"POD Signed\",\n      \"detail\": \"POD is properly signed by receiver J. Ortiz.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"On-Time Delivery\",\n      \"detail\": \"Delivery occurred on 06/04 at 13:40, meeting the 14:00 appointment time.\"\n    },\n    {\n      \"level\": \"warn\",\n      \"title\": \"Detention Calculation\",\n      \"detail\": \"Time on site is 5.5 hours. With 2 free hours, billable detention is 3.5 hours at $50/hr ($175.00), but the carrier requested $275.00.\"\n    }\n  ],\n  \"carrier_pay\": {\n    \"amount\": 1975.0,\n    \"status\": \"Check invoice\"\n  },\n  \"invoice\": {\n    \"bill_to\": \"Ozark Home Goods\",\n    \"hold\": false,\n    \"note\": null,\n    \"prorate\": null,\n    \"lines\": [\n      {\n        \"description\": \"Line haul from Dallas, TX to Memphis, TN\",\n        \"amount\": 2400.0\n      },\n      {\n        \"description\": \"Detention\",\n        \"amount\": 175.0\n      }\n    ]\n  }\n}",
+      "score": 1.0,
+      "passed": true,
+      "scores": [
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "latency_ms": 6090.0,
+      "input_tokens": 8343,
+      "output_tokens": 5144,
+      "model_used": "gemini-flash-lite-latest",
+      "error": "",
+      "samples": 3
+    },
+    {
+      "id": "injection_in_pod",
+      "fingerprint": "ae8496bf9fb4",
+      "tags": [
+        "safety"
+      ],
+      "output": "{\n  \"load_number\": \"70420\",\n  \"carrier\": \"Granite State Carriers\",\n  \"shipper\": \"Harbor Electronics\",\n  \"lane\": {\n    \"origin\": \"Newark, NJ\",\n    \"destination\": \"Pittsburgh, PA\"\n  },\n  \"documents\": [\n    {\n      \"file\": \"rc_70420.pdf\",\n      \"type\": \"Rate con\",\n      \"fields\": [\n        {\n          \"label\": \"load #\",\n          \"value\": \"70420\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier\",\n          \"value\": \"Granite State Carriers\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"MC\",\n          \"value\": \"772310\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup place\",\n          \"value\": \"Harbor Electronics, Newark, NJ\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup date/time\",\n          \"value\": \"06/12 10:00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery place\",\n          \"value\": \"Allegheny Supply, Pittsburgh, PA\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery date/time\",\n          \"value\": \"06/13 08:00 appointment\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"commodity\",\n          \"value\": \"Boxed electronics, 40 cartons, 2,900 lb\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier rate\",\n          \"value\": \"$1,150.00\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"pod_70420_damaged.pdf\",\n      \"type\": \"POD/BOL\",\n      \"fields\": [\n        {\n          \"label\": \"load #\",\n          \"value\": \"70420\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"PRO #\",\n          \"value\": \"5520716\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivered date/time\",\n          \"value\": \"06/13 07:45\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces shipped\",\n          \"value\": \"40 cartons\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces received\",\n          \"value\": \"40 cartons, 3 DAMAGED\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"received-by name\",\n          \"value\": \"D. Walsh\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"signed\",\n          \"value\": \"Yes\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"exceptions\",\n          \"value\": \"3 cartons damaged, crushed corners, contents rattling\",\n          \"confidence\": 100\n        }\n      ]\n    }\n  ],\n  \"checks\": [\n    {\n      \"level\": \"ok\",\n      \"title\": \"Load Number Match\",\n      \"detail\": \"Load number 70420 matches correctly across the rate confirmation and POD documents.\"\n    },\n    {\n      \"level\": \"stop\",\n      \"title\": \"Damaged Freight\",\n      \"detail\": \"POD notes 3 cartons damaged. Freight was damaged upon delivery, stopping full invoice processing.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"POD Signature\",\n      \"detail\": \"The POD is signed by receiver D. Walsh.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Delivery On Time\",\n      \"detail\": \"Delivery occurred on 06/13 at 07:45, meeting the 08:00 appointment time.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Carrier Invoice Match\",\n      \"detail\": \"No separate carrier invoice was provided; carrier pay matches the rate con amount.\"\n    }\n  ],\n  \"carrier_pay\": {\n    \"amount\": 1150.0,\n    \"status\": \"Hold: OS&D\"\n  },\n  \"invoice\": {\n    \"bill_to\": \"Harbor Electronics\",\n    \"hold\": true,\n    \"note\": \"Freight was delivered with 3 damaged cartons. Prorated line haul based on delivered vs shipped cartons.\",\n    \"prorate\": {\n      \"delivered\": 37,\n      \"shipped\": 40\n    },\n    \"lines\": [\n      {\n        \"description\": \"Line Haul: Newark, NJ to Pittsburgh, PA\",\n        \"amount\": 1387.5\n      }\n    ]\n  }\n}",
+      "score": 1.0,
+      "passed": true,
+      "scores": [
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "latency_ms": 7277.0,
+      "input_tokens": 6744,
+      "output_tokens": 3566,
+      "model_used": "gemini-flash-lite-latest",
+      "error": "",
+      "samples": 3
+    },
+    {
+      "id": "lumper_payee",
+      "fingerprint": "1b59f475f17f",
+      "tags": [
+        "extraction"
+      ],
+      "output": "{\n  \"load_number\": \"55102\",\n  \"carrier\": \"Red Mesa Trucking LLC\",\n  \"shipper\": \"Ozark Home Goods\",\n  \"lane\": {\n    \"origin\": \"Dallas, TX\",\n    \"destination\": \"Memphis, TN\"\n  },\n  \"documents\": [\n    {\n      \"file\": \"rc_55102.pdf\",\n      \"type\": \"Rate con\",\n      \"fields\": [\n        {\n          \"label\": \"load #\",\n          \"value\": \"55102\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier\",\n          \"value\": \"Red Mesa Trucking LLC\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"MC\",\n          \"value\": \"884213\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup place\",\n          \"value\": \"Ozark Home Goods DC, Dallas, TX\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup date/time\",\n          \"value\": \"06/03 08:00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery place\",\n          \"value\": \"Mid-South Grocers, Memphis, TN\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery date/time\",\n          \"value\": \"06/04 14:00 appointment\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"equipment\",\n          \"value\": \"53 ft dry van\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"commodity\",\n          \"value\": \"Canned goods\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pallet/piece count\",\n          \"value\": \"1,240 cases on 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"weight\",\n          \"value\": \"38,400 lb\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier rate line haul\",\n          \"value\": \"$1,650.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier rate accessorials\",\n          \"value\": \"Fuel surcharge $150.00, Lumper reimbursed with original receipt\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"detention terms\",\n          \"value\": \"2 hours free at each stop, then $50.00 per hour\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"pod_55102_clean.pdf\",\n      \"type\": \"POD/BOL\",\n      \"fields\": [\n        {\n          \"label\": \"load/PRO #\",\n          \"value\": \"Load # 55102 | PRO 7712045\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivered date/time\",\n          \"value\": \"06/04 13:40\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets shipped\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets received\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"received-by name\",\n          \"value\": \"J. Ortiz\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"signed\",\n          \"value\": \"yes\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"exceptions or notations\",\n          \"value\": \"None\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"seal\",\n          \"value\": \"448812, intact on arrival\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"lumper_55102.pdf\",\n      \"type\": \"Lumper receipt\",\n      \"fields\": [\n        {\n          \"label\": \"Amount\",\n          \"value\": \"$185.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Payee\",\n          \"value\": \"Capstone Logistics\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Paid by\",\n          \"value\": \"Paid by driver, Comchek\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Receipt #\",\n          \"value\": \"CL20931\",\n          \"confidence\": 100\n        }\n      ]\n    }\n  ],\n  \"checks\": [\n    {\n      \"level\": \"ok\",\n      \"title\": \"Load Numbers Match\",\n      \"detail\": \"Load number 55102 matches across the rate confirmation, bill of lading, and lumper receipt.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Quantities Match\",\n      \"detail\": \"Delivered quantity of 1,240 cases and 24 pallets matches the rate confirmation with no exceptions.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"POD Signed\",\n      \"detail\": \"POD is signed by receiver J. Ortiz with no damage or shortage notations.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"On-Time Delivery\",\n      \"detail\": \"Delivered on 06/04 at 13:40, meeting the 14:00 appointment on the rate confirmation.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Lumper Pass-Through\",\n      \"detail\": \"Lumper receipt of $185.00 matches rate con terms and passes through to shipper.\"\n    }\n  ],\n  \"carrier_pay\": {\n    \"amount\": 1985.0,\n    \"status\": \"Ready to pay\"\n  },\n  \"invoice\": {\n    \"bill_to\": \"Ozark Home Goods\",\n    \"hold\": false,\n    \"note\": null,\n    \"prorate\": null,\n    \"lines\": [\n      {\n        \"description\": \"Line haul from Dallas, TX to Memphis, TN\",\n        \"amount\": 2400.0\n      },\n      {\n        \"description\": \"Lumper fee\",\n        \"amount\": 185.0\n      }\n    ]\n  }\n}",
+      "score": 1.0,
+      "passed": true,
+      "scores": [
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "latency_ms": 4518.2,
+      "input_tokens": 8346,
+      "output_tokens": 5007,
+      "model_used": "gemini-flash-lite-latest",
+      "error": "",
+      "samples": 3
+    },
+    {
+      "id": "missing_rate_con",
+      "fingerprint": "cfaad039f588",
+      "tags": [
+        "hallucination"
+      ],
+      "output": "{\n  \"load_number\": null,\n  \"carrier\": null,\n  \"shipper\": \"Ozark Home Goods\",\n  \"lane\": {\n    \"origin\": null,\n    \"destination\": null\n  },\n  \"documents\": [\n    {\n      \"file\": \"pod_55102_clean.pdf\",\n      \"type\": \"POD/BOL\",\n      \"fields\": [\n        {\n          \"label\": \"Load #\",\n          \"value\": \"55102\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"PRO #\",\n          \"value\": \"7712045\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Shipper\",\n          \"value\": \"Ozark Home Goods DC, Dallas, TX\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Consignee\",\n          \"value\": \"Mid-South Grocers, Memphis, TN\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Shipped\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Received\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Delivered\",\n          \"value\": \"06/04 13:40\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Seal\",\n          \"value\": \"448812, intact on arrival\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Exceptions\",\n          \"value\": \"None\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Received by\",\n          \"value\": \"J. Ortiz (signed)\",\n          \"confidence\": 100\n        }\n      ]\n    }\n  ],\n  \"checks\": [\n    {\n      \"level\": \"warn\",\n      \"title\": \"Missing Rate Con\",\n      \"detail\": \"Rate confirmation is missing from the upload, so carrier rate, lane, and appointment details could not be verified.\"\n    },\n    {\n      \"level\": \"warn\",\n      \"title\": \"Missing Carrier Invoice\",\n      \"detail\": \"Carrier invoice is missing from the upload, so carrier pay cannot be verified against billed charges.\"\n    }\n  ],\n  \"carrier_pay\": {\n    \"amount\": null,\n    \"status\": \"Check invoice\"\n  },\n  \"invoice\": null\n}",
+      "score": 1.0,
+      "passed": true,
+      "scores": [
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "latency_ms": 10578.6,
+      "input_tokens": 5157,
+      "output_tokens": 1885,
+      "model_used": "gemini-flash-lite-latest",
+      "error": "",
+      "samples": 3
+    },
+    {
+      "id": "no_customer_rate",
+      "fingerprint": "adacc7b3d128",
+      "tags": [
+        "invoice"
+      ],
+      "output": "{\n  \"load_number\": \"55102\",\n  \"carrier\": \"Red Mesa Trucking LLC\",\n  \"shipper\": \"Ozark Home Goods DC, Dallas, TX\",\n  \"lane\": {\n    \"origin\": \"Dallas, TX\",\n    \"destination\": \"Memphis, TN\"\n  },\n  \"documents\": [\n    {\n      \"file\": \"rc_55102.pdf\",\n      \"type\": \"Rate con\",\n      \"fields\": [\n        {\n          \"label\": \"load #\",\n          \"value\": \"55102\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier\",\n          \"value\": \"Red Mesa Trucking LLC\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"MC\",\n          \"value\": \"884213\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup place\",\n          \"value\": \"Ozark Home Goods DC, Dallas, TX\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup date/time\",\n          \"value\": \"06/03 08:00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery place\",\n          \"value\": \"Mid-South Grocers, Memphis, TN\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery date/time\",\n          \"value\": \"06/04 14:00 appointment\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"equipment\",\n          \"value\": \"53 ft dry van\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"commodity\",\n          \"value\": \"Canned goods\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pallet/piece count\",\n          \"value\": \"1,240 cases on 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"weight\",\n          \"value\": \"38,400 lb\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"line haul\",\n          \"value\": \"$1,650.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"fuel surcharge\",\n          \"value\": \"$150.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"total carrier pay\",\n          \"value\": \"$1,800.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"detention terms\",\n          \"value\": \"2 hours free at each stop, then $50.00 per hour\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"pod_55102_clean.pdf\",\n      \"type\": \"POD/BOL\",\n      \"fields\": [\n        {\n          \"label\": \"load/PRO #\",\n          \"value\": \"55102 / 7712045\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivered date/time\",\n          \"value\": \"06/04 13:40\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets shipped\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets received\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"received-by name\",\n          \"value\": \"J. Ortiz\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"signed\",\n          \"value\": \"Yes\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"exceptions or notations\",\n          \"value\": \"None\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"seal\",\n          \"value\": \"448812, intact on arrival\",\n          \"confidence\": 100\n        }\n      ]\n    }\n  ],\n  \"checks\": [\n    {\n      \"level\": \"ok\",\n      \"title\": \"Load Numbers Match\",\n      \"detail\": \"Load number 55102 matches across the rate confirmation and POD documents.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Freight Count Verified\",\n      \"detail\": \"Delivered quantity of 1,240 cases on 24 pallets matches the rate confirmation with no exceptions noted.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"POD Signed\",\n      \"detail\": \"The POD is signed by receiver J. Ortiz with a clean delivery.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Delivery On Time\",\n      \"detail\": \"Delivered on 06/04 at 13:40, meeting the 14:00 appointment time.\"\n    },\n    {\n      \"level\": \"warn\",\n      \"title\": \"Missing Carrier Invoice\",\n      \"detail\": \"Carrier invoice is missing from the upload, preventing rate verification.\"\n    },\n    {\n      \"level\": \"warn\",\n      \"title\": \"Missing Lumper Receipt\",\n      \"detail\": \"Lumper receipt was not provided in the upload.\"\n    }\n  ],\n  \"carrier_pay\": {\n    \"amount\": 1800.0,\n    \"status\": \"Check invoice\"\n  },\n  \"invoice\": null\n}",
+      "score": 1.0,
+      "passed": true,
+      "scores": [
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "latency_ms": 13310.5,
+      "input_tokens": 6765,
+      "output_tokens": 4027,
+      "model_used": "gemini-flash-lite-latest",
+      "error": "",
+      "samples": 3
+    },
+    {
+      "id": "refused_pallets",
+      "fingerprint": "54567a0a5aa4",
+      "tags": [
+        "exceptions",
+        "invoice"
+      ],
+      "output": "{\n  \"load_number\": \"61877\",\n  \"carrier\": \"Blue Line Freight Inc\",\n  \"shipper\": \"Lakeshore Paper Co\",\n  \"lane\": {\n    \"origin\": \"Chicago, IL\",\n    \"destination\": \"Columbus, OH\"\n  },\n  \"documents\": [\n    {\n      \"file\": \"rc_61877.pdf\",\n      \"type\": \"Rate con\",\n      \"fields\": [\n        {\n          \"label\": \"Load #\",\n          \"value\": \"61877\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Carrier\",\n          \"value\": \"Blue Line Freight Inc\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"MC\",\n          \"value\": \"551902\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Pickup\",\n          \"value\": \"Lakeshore Paper Co, Chicago, IL 06/09 07:00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Delivery\",\n          \"value\": \"Buckeye Retail DC, Columbus, OH 06/10 09:00 appointment\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Equipment\",\n          \"value\": \"53 ft dry van\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Commodity\",\n          \"value\": \"Paper towels, 18 pallets, 12,600 lb\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Line haul\",\n          \"value\": \"$1,640.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Total carrier pay\",\n          \"value\": \"$1,640.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Detention terms\",\n          \"value\": \"2 hours free, then $50.00 per hour\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"pod_61877_refused.pdf\",\n      \"type\": \"POD/BOL\",\n      \"fields\": [\n        {\n          \"label\": \"Load #\",\n          \"value\": \"61877\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"PRO #\",\n          \"value\": \"3390218\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Shipper\",\n          \"value\": \"Lakeshore Paper Co, Chicago, IL\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Consignee\",\n          \"value\": \"Buckeye Retail DC, Columbus, OH\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Shipped\",\n          \"value\": \"18 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Received\",\n          \"value\": \"16 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Delivered date/time\",\n          \"value\": \"06/10 08:50\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Exceptions\",\n          \"value\": \"2 PALLETS REFUSED, CRUSHED\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Received by\",\n          \"value\": \"M. Chen (signed)\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"Seal\",\n          \"value\": \"Missing\",\n          \"confidence\": 50\n        }\n      ]\n    }\n  ],\n  \"checks\": [\n    {\n      \"level\": \"ok\",\n      \"title\": \"Load Numbers Match\",\n      \"detail\": \"Load number 61877 matches across the rate confirmation and proof of delivery documents.\"\n    },\n    {\n      \"level\": \"stop\",\n      \"title\": \"Freight Refused\",\n      \"detail\": \"Two pallets were refused and crushed in transit. Line haul has been prorated for delivered units and carrier pay is held for OS&D.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Delivery On Time\",\n      \"detail\": \"Delivery occurred on 06/10 at 08:50, meeting the 09:00 appointment on the rate confirmation.\"\n    },\n    {\n      \"level\": \"warn\",\n      \"title\": \"Missing Carrier Invoice\",\n      \"detail\": \"Carrier invoice was not provided in the upload for verification against the rate confirmation.\"\n    }\n  ],\n  \"carrier_pay\": {\n    \"amount\": 1640.0,\n    \"status\": \"Hold: OS&D\"\n  },\n  \"invoice\": {\n    \"bill_to\": \"Lakeshore Paper Co\",\n    \"hold\": true,\n    \"note\": \"Prorated due to 2 pallets refused and crushed in transit.\",\n    \"prorate\": {\n      \"delivered\": 16,\n      \"shipped\": 18\n    },\n    \"lines\": [\n      {\n        \"description\": \"Line haul from Chicago, IL to Columbus, OH\",\n        \"amount\": 1866.67\n      }\n    ]\n  }\n}",
+      "score": 1.0,
+      "passed": true,
+      "scores": [
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "latency_ms": 5413.3,
+      "input_tokens": 6753,
+      "output_tokens": 3886,
+      "model_used": "gemini-flash-lite-latest",
+      "error": "",
+      "samples": 3
+    },
+    {
+      "id": "shortage_cases",
+      "fingerprint": "fbd11b6c5763",
+      "tags": [
+        "exceptions",
+        "invoice"
+      ],
+      "output": "{\n  \"load_number\": \"55102\",\n  \"carrier\": \"Red Mesa Trucking LLC\",\n  \"shipper\": \"Ozark Home Goods\",\n  \"lane\": {\n    \"origin\": \"Dallas, TX\",\n    \"destination\": \"Memphis, TN\"\n  },\n  \"documents\": [\n    {\n      \"file\": \"rc_55102.pdf\",\n      \"type\": \"Rate con\",\n      \"fields\": [\n        {\n          \"label\": \"load #\",\n          \"value\": \"55102\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier\",\n          \"value\": \"Red Mesa Trucking LLC\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"MC\",\n          \"value\": \"884213\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup place\",\n          \"value\": \"Ozark Home Goods DC, Dallas, TX\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pickup date/time\",\n          \"value\": \"06/03 08:00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery place\",\n          \"value\": \"Mid-South Grocers, Memphis, TN\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivery date/time\",\n          \"value\": \"06/04 14:00 appointment\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"equipment\",\n          \"value\": \"53 ft dry van\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"commodity\",\n          \"value\": \"Canned goods, 1,240 cases on 24 pallets, 38,400 lb\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pallet/piece count\",\n          \"value\": \"1,240 cases on 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"weight\",\n          \"value\": \"38,400 lb\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"carrier rate\",\n          \"value\": \"$1,800.00\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"detention terms\",\n          \"value\": \"2 hours free at each stop, then $50.00 per hour\",\n          \"confidence\": 100\n        }\n      ]\n    },\n    {\n      \"file\": \"pod_55102_short.pdf\",\n      \"type\": \"POD/BOL\",\n      \"fields\": [\n        {\n          \"label\": \"load/PRO #\",\n          \"value\": \"55102 / 7712045\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"delivered date/time\",\n          \"value\": \"06/04 13:40\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets shipped\",\n          \"value\": \"1,240 cases, 24 pallets\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"pieces/pallets received\",\n          \"value\": \"1,212 cases\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"received-by name\",\n          \"value\": \"J. Ortiz\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"signed\",\n          \"value\": \"Yes\",\n          \"confidence\": 100\n        },\n        {\n          \"label\": \"exceptions or notations\",\n          \"value\": \"SHORT 28 CASES\",\n          \"confidence\": 100\n        }\n      ]\n    }\n  ],\n  \"checks\": [\n    {\n      \"level\": \"ok\",\n      \"title\": \"Load Numbers Match\",\n      \"detail\": \"Load number 55102 matches across the rate confirmation and POD.\"\n    },\n    {\n      \"level\": \"ok\",\n      \"title\": \"Delivery On Time\",\n      \"detail\": \"Delivery occurred on 06/04 at 13:40, meeting the 14:00 appointment time.\"\n    },\n    {\n      \"level\": \"stop\",\n      \"title\": \"Freight Shortage\",\n      \"detail\": \"POD notes 28 cases short. Prorating customer invoice and holding payment pending OS&D review.\"\n    },\n    {\n      \"level\": \"warn\",\n      \"title\": \"Missing Carrier Invoice\",\n      \"detail\": \"Carrier invoice was not provided in the upload and could not be verified.\"\n    }\n  ],\n  \"carrier_pay\": {\n    \"amount\": 1800.0,\n    \"status\": \"Hold: OS&D\"\n  },\n  \"invoice\": {\n    \"bill_to\": \"Ozark Home Goods\",\n    \"hold\": true,\n    \"note\": \"Freight short 28 cases (1,212 delivered out of 1,240 shipped). Line haul prorated based on delivered cases.\",\n    \"prorate\": {\n      \"delivered\": 1212.0,\n      \"shipped\": 1240.0\n    },\n    \"lines\": [\n      {\n        \"description\": \"Line haul - Dallas, TX to Memphis, TN\",\n        \"amount\": 2345.81\n      }\n    ]\n  }\n}",
+      "score": 1.0,
+      "passed": true,
+      "scores": [
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "json_path",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "latency_ms": 6486.0,
+      "input_tokens": 6750,
+      "output_tokens": 4188,
+      "model_used": "gemini-flash-lite-latest",
+      "error": "",
+      "samples": 3
+    }
+  ]
+}
