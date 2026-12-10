@@ -7,7 +7,7 @@ on:
     inputs:
       model:
         description: "Model spec to gate"
-        default: "gemini:auto"
+        default: "gemini:gemini-flash-lite-latest"
 
 jobs:
   unit-tests:
