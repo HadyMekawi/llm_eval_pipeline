@@ -1,8 +1,13 @@
 name: LLM regression gate
 
 on:
+  push:
+    branches: [main]
+    paths: ["suites/**", "evalpipe/**", "fixtures/**", "baselines/**", "tools/**", "tests/**", ".github/workflows/**"]
   pull_request:
-    paths: ["suites/**", "evalpipe/**", "fixtures/**", "baselines/**", "tools/**"]
+    paths: ["suites/**", "evalpipe/**", "fixtures/**", "baselines/**", "tools/**", "tests/**", ".github/workflows/**"]
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
     inputs:
       model:
@@ -12,24 +17,32 @@ on:
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "${{ matrix.python }}" }
       - run: pip install -e ".[dev]"
+      - run: ruff check evalpipe tests tools
       - run: pytest -q
 
   gate:
     needs: unit-tests
     runs-on: ubuntu-latest
+    concurrency:
+      group: live-gate
+      cancel-in-progress: false
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GEMINI_STRICT: "1"
       FREIGHT_PROMPT: ${{ secrets.FREIGHT_PROMPT }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install -e .
       - name: Gate
@@ -45,7 +58,7 @@ jobs:
           fi
           printf '%s' "$FREIGHT_PROMPT" > suites/freight_prompt.txt
           evalpipe gate suites/freight_docs.yaml --model "$MODEL" --concurrency 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: eval-report

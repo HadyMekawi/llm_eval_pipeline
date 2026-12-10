@@ -63,7 +63,7 @@ class RunRecord:
                 "summary": self.summary, "results": [asdict(r) for r in self.results]}
 
     @classmethod
-    def load(cls, path: str | Path) -> "RunRecord":
+    def load(cls, path: str | Path) -> RunRecord:
         d = json.loads(Path(path).read_text(encoding="utf-8"))
         rec = cls(d["suite"], d["model"], d["started_at"], d["duration_s"], d["git_sha"], d["params"])
         rec.results = [CaseResult(**r) for r in d["results"]]

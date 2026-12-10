@@ -3,7 +3,8 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from typing import Any, Awaitable, Callable
+from collections.abc import Awaitable, Callable
+from typing import Any
 
 from .config import Case
 from .providers import Provider
@@ -166,7 +167,8 @@ async def similarity(case, out, cfg, ctx):
     ref = cfg.get("reference", case.reference)
     if not ref:
         return 0.0, "no reference"
-    tok = lambda s: re.findall(r"[a-z0-9]+", s.lower())
+    def tok(s):
+        return re.findall(r"[a-z0-9]+", s.lower())
     p, r = tok(out), tok(ref)
     common = sum(min(p.count(w), r.count(w)) for w in set(p))
     if not common:

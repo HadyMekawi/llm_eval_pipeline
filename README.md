@@ -1,5 +1,7 @@
 # evalpipe: LLM evaluation & regression pipeline
 
+[![LLM regression gate](https://github.com/HadyMekawi/llm_eval_pipeline/actions/workflows/eval.yml/badge.svg)](https://github.com/HadyMekawi/llm_eval_pipeline/actions/workflows/eval.yml)
+
 Every time you change a prompt, swap a model, or Google's free tier quietly moves `gemini-flash-latest` to a new
 version, this tells you **what got worse, by how much, and whether it's real or noise**. Then it blocks the merge.
 
@@ -90,7 +92,9 @@ at the fields in the JSON answer. The 9 cases cover a shortage, refused pallets,
 carrier overbill, detention math, a missing rate con, no customer rate and an instruction hidden in a POD.
 
 The suite uses `suites/freight_prompt.txt` if it exists (it is git-ignored, so a private production prompt never
-lands in the repo) and falls back to the public `suites/freight_prompt_example.txt`.
+lands in the repo) and falls back to the public `suites/freight_prompt_example.txt`. With 3 repeats on `gemini-flash-lite-latest` the example
+prompt passes all 9 cases. Before its lumper line was added it missed the lumper company on the receipt, which is
+what the `lumper_payee` case is there to catch.
 
 ```bash
 python tools/make_docs.py
@@ -144,10 +148,19 @@ If a case's prompt, reference or scorers change, its fingerprint changes. It's t
 out of the stats instead of being compared against an outdated baseline.
 
 ## CI
-`.github/workflows/eval.yml` runs the unit tests, then the gate in strict mode on every PR that touches suites,
-the code or the tools, using `suites/freight_docs.yaml`. The markdown report appears on the Actions run page and the HTML report is uploaded as an
-artifact. It needs two repository secrets: `GEMINI_API_KEY` and `FREIGHT_PROMPT` (the prompt text, written to
-`suites/freight_prompt.txt` at run time). Without them the live gate is skipped.
+`.github/workflows/eval.yml` has two jobs:
+
+1. `unit-tests` runs `ruff` and `pytest` on Python 3.10, 3.11, 3.12 and 3.13. It needs no keys.
+2. `gate` runs `suites/freight_docs.yaml` on Gemini in strict mode and fails the run on a regression.
+
+It runs on every push to `main` and every pull request that touches the code, suites, tools or tests, once a day at
+04:17 UTC, and on demand from the Actions tab. The daily run is the drift check: if Google changes the model behind
+an alias and the answers get worse, that day's run fails and GitHub emails you. Only one live gate runs at a time, so
+two runs never compete for the same free-tier quota.
+
+The gate needs two repository secrets: `GEMINI_API_KEY` and `FREIGHT_PROMPT` (the prompt text, written to
+`suites/freight_prompt.txt` at run time). Without them it is skipped. The markdown report appears on the run page
+and the HTML report is uploaded as the `eval-report` artifact. Dependabot keeps the GitHub Actions versions current.
 
 **Caching:** `evalpipe run` caches answers in `.evalcache` (keyed on model + prompt + params, expires after
 `--cache-ttl-hours`, default 24), so iterating on scorers doesn't re-call the model. `evalpipe gate` does **not**
@@ -163,8 +176,13 @@ suites/freight_pdfs/         test PDFs: rate cons, PODs, lumper receipt, carrier
 suites/freight_basic.yaml    11 text cases with a simple prompt (used by the offline demo)
 tools/sync_prompt.py         copies a prompt and schema out of a JavaScript file
 tools/make_docs.py           builds the test PDFs
+.github/workflows/eval.yml   CI: lint, tests on 4 Python versions, live gate on push, PR, daily and on demand
 fixtures/mock_responses.yaml offline answers: v1 good, v2 with planted regressions
 baselines/freight_docs.json  committed baseline (gemini-flash-lite-latest, 3 repeats)
 baselines/freight_basic.json baseline for the text suite
 fixtures/mock_baseline.json  baseline for the offline demo
 ```
+
+## License
+
+MIT, see `LICENSE`.

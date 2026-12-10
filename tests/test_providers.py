@@ -75,7 +75,9 @@ def test_gemini_bad_key_stops_immediately(resp):
 
 
 def test_gemini_empty_answer_reports_reason():
-    h = lambda r: httpx.Response(200, json={"candidates": [{"finishReason": "SAFETY", "content": {"parts": []}}]})
+    def h(r):
+        return httpx.Response(200, json={"candidates": [{"finishReason": "SAFETY", "content": {"parts": []}}]})
+
     with pytest.raises(P.ProviderError, match="SAFETY"):
         call(make("gemini:auto", h))
 

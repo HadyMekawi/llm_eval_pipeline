@@ -7,7 +7,7 @@ import pytest
 from evalpipe.cli import main
 from evalpipe.config import Case, Thresholds, load_suite
 from evalpipe.regression import compare, paired_bootstrap
-from evalpipe.runner import CaseResult, RunRecord, run_suite
+from evalpipe.runner import CaseResult, RunRecord
 from evalpipe.scorers import ScoreContext, run_scorers
 
 ROOT = Path(__file__).resolve().parent.parent
